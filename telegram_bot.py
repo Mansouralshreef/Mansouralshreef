@@ -47,6 +47,13 @@ async def calculate_ingredients(update: Update, context: ContextTypes.DEFAULT_TY
                 water_amount_ml = amount * 1000
             elif match_ml:
                 water_amount_ml = int(match_ml.group(1))
+            else:
+                # إذا أدخل المستخدم رقم فقط بدون وحدة (100 أو أكثر)، نعتبره بالملي لتر
+                match_number = re.search(r'(\d+(?:\.\d+)?)', text)
+                if match_number:
+                    amount = float(match_number.group(1))
+                    if amount >= 100:
+                        water_amount_ml = amount
 
         if water_amount_ml > 0:
             sugar_grams = (water_amount_ml / 500) * SUGAR_PER_500ML
